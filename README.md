@@ -165,7 +165,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for the WebSocket server and N
 
 ## <img src="doc/assets/readme/quote.svg" alt="" width="30">BibTeX
 
-If you use OpenHumaniom in your research, please cite our technical blog or the relevant paper below.
+If you find OpenHumaniom useful in your research, please cite the technical blog or the relevant papers.
 
 ```bibtex
 @misc{zhang2026openhumaniom,
