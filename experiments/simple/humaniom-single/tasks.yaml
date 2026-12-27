@@ -1,0 +1,70 @@
+version: 1
+episodes_per_level: 10
+denoising_steps: 5
+seed: 42
+amo_body_command:
+  version: 1
+  body_rpy:
+  - 0.0
+  - -0.15
+  - 0.0
+  initial_rpy:
+  - 0.0
+  - -0.15
+  - 0.0
+tasks:
+  bend-pick:
+    repo_id: G1WholebodyBendPickMP-v0
+    episodes: 100
+    frames: 15509
+    controller: amo
+    action_exec_horizon: 50
+    success_criteria: 0.9
+    max_episode_steps: 400
+  tabletop-grasp:
+    repo_id: G1WholebodyTabletopGraspMP-v0
+    episodes: 100
+    frames: 12226
+    controller: amo
+    action_exec_horizon: 30
+    success_criteria: 0.9
+  handover:
+    repo_id: G1WholebodyHandoverTeleop-v0
+    episodes: 100
+    frames: 45530
+    controller: sonic
+    action_exec_horizon: 30
+    success_criteria: null
+    trailing_episode_steps: 0
+  mobile-pp:
+    repo_id: G1WholebodyLocomotionPickBetweenTablesTeleop-v0
+    episodes: 99
+    frames: 62764
+    controller: sonic
+    action_exec_horizon: 40
+    success_criteria: 0.4
+    max_episode_steps: 1200
+    trailing_episode_steps: 0
+  xmove-pick:
+    repo_id: G1WholebodyXMovePickTeleop-v0
+    episodes: 99
+    frames: 20704
+    controller: sonic
+    action_exec_horizon: 30
+    success_criteria: null
+    xmove_input: true
+    trailing_episode_steps: 0
+  xmove-bend-pick:
+    repo_id: G1WholebodyXMoveBendPickTeleop-v0
+    episodes: 100
+    frames: 23664
+    controller: sonic
+    action_exec_horizon: 30
+    success_criteria: null
+    trailing_episode_steps: 0
+    subset:
+      dataset: simple-24-v20
+      task_index: 20
+      uid: g1_wholebody_xmove_bend_pick_teleop
+      template: G1WholebodyXMovePickTeleop-v0
+    xmove_input: true

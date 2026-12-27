@@ -1,0 +1,24 @@
+version: 1
+kind: inference
+loader:
+  key: simple_unified_training_checkpoint_v1
+adapter:
+  key: simple_36
+video:
+  height: 224
+  width: 384
+image:
+  mapping:
+    observation.images.egocentric: 0
+  order: [observation.images.egocentric]
+reasoner:
+  image_keys: [observation.images.egocentric]
+policy:
+  robot_name: unitree_g1
+artifacts:
+  text_embeddings:
+    required: false
+performance:
+  video_denoise_steps: 5
+runtime:
+  seed: 42

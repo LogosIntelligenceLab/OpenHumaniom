@@ -1,0 +1,5 @@
+websockets==15.0.1
+msgpack==1.1.1
+pillow>=11.2.1,<13
+# Lossless FP32 board image transport.
+zstandard==0.25.0

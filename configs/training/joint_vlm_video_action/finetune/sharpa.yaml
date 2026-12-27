@@ -1,0 +1,25 @@
+includes:
+  - configs/presets/training/joint_vlm_video_action/real_robot.yaml
+
+experiment:
+  output_dir: work_dirs/sharpa
+
+data:
+  robot: Sharpa
+  manifest: experiments/real_robot/data-ur-sharpa.yaml
+
+model:
+  vla:
+    motion_action_layout: sharpa_tcp56
+  action_head:
+    max_dim: 56
+    expert_channels: [56, 0]
+  state_input:
+    max_dim: 56
+
+training:
+  max_steps: 11670
+  rtc_prefix_steps: [8, 16]
+
+optimizer:
+  warmup_steps: 500

@@ -1,0 +1,612 @@
+root: pelvis
+links:
+- name: left_hip_pitch_link
+  parent: pelvis
+  position:
+  - 0.0
+  - 0.064452
+  - -0.1027
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_hip_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_hip_roll_link
+  parent: left_hip_pitch_link
+  position:
+  - 0.0
+  - 0.052
+  - -0.030465
+  quaternion:
+  - 0.996178685660368
+  - 0.0
+  - -0.08733857244071258
+  - 0.0
+  joint: left_hip_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_hip_yaw_link
+  parent: left_hip_roll_link
+  position:
+  - 0.025001
+  - 0.0
+  - -0.12412
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_hip_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_knee_link
+  parent: left_hip_yaw_link
+  position:
+  - -0.078273
+  - 0.0021489
+  - -0.17734
+  quaternion:
+  - 0.996178685660368
+  - 0.0
+  - 0.08733857244071258
+  - 0.0
+  joint: left_knee_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_ankle_pitch_link
+  parent: left_knee_link
+  position:
+  - 0.0
+  - -9.4445e-05
+  - -0.30001
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_ankle_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_ankle_roll_link
+  parent: left_ankle_pitch_link
+  position:
+  - 0.0
+  - 0.0
+  - -0.017558
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_ankle_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_hip_pitch_link
+  parent: pelvis
+  position:
+  - 0.0
+  - -0.064452
+  - -0.1027
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_hip_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_hip_roll_link
+  parent: right_hip_pitch_link
+  position:
+  - 0.0
+  - -0.052
+  - -0.030465
+  quaternion:
+  - 0.996178685660368
+  - 0.0
+  - -0.08733857244071258
+  - 0.0
+  joint: right_hip_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_hip_yaw_link
+  parent: right_hip_roll_link
+  position:
+  - 0.025001
+  - 0.0
+  - -0.12412
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_hip_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_knee_link
+  parent: right_hip_yaw_link
+  position:
+  - -0.078273
+  - -0.0021489
+  - -0.17734
+  quaternion:
+  - 0.996178685660368
+  - 0.0
+  - 0.08733857244071258
+  - 0.0
+  joint: right_knee_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_ankle_pitch_link
+  parent: right_knee_link
+  position:
+  - 0.0
+  - 9.4445e-05
+  - -0.30001
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_ankle_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_ankle_roll_link
+  parent: right_ankle_pitch_link
+  position:
+  - 0.0
+  - 0.0
+  - -0.017558
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_ankle_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: waist_yaw_link
+  parent: pelvis
+  position:
+  - 0.0
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: waist_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: waist_roll_link
+  parent: waist_yaw_link
+  position:
+  - -0.0039635
+  - 0.0
+  - 0.044
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: waist_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: torso_link
+  parent: waist_roll_link
+  position:
+  - 0.0
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: waist_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_shoulder_pitch_link
+  parent: torso_link
+  position:
+  - 0.0039563
+  - 0.10022
+  - 0.24778
+  quaternion:
+  - 0.9902641396131312
+  - 0.13920101962535997
+  - 1.387220195578278e-05
+  - -9.868681391343435e-05
+  joint: left_shoulder_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_shoulder_roll_link
+  parent: left_shoulder_pitch_link
+  position:
+  - 0.0
+  - 0.038
+  - -0.013831
+  quaternion:
+  - 0.9902682191424201
+  - -0.13917203079821713
+  - 0.0
+  - 0.0
+  joint: left_shoulder_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_shoulder_yaw_link
+  parent: left_shoulder_roll_link
+  position:
+  - 0.0
+  - 0.00624
+  - -0.1032
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_shoulder_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_elbow_link
+  parent: left_shoulder_yaw_link
+  position:
+  - 0.015783
+  - 0.0
+  - -0.080518
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_elbow_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_wrist_roll_link
+  parent: left_elbow_link
+  position:
+  - 0.1
+  - 0.00188791
+  - -0.01
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_wrist_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_wrist_pitch_link
+  parent: left_wrist_roll_link
+  position:
+  - 0.038
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_wrist_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: left_wrist_yaw_link
+  parent: left_wrist_pitch_link
+  position:
+  - 0.051
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: left_wrist_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_shoulder_pitch_link
+  parent: torso_link
+  position:
+  - 0.0039563
+  - -0.10021
+  - 0.24778
+  quaternion:
+  - 0.9902641396131312
+  - -0.13920101962535997
+  - 1.387220195578278e-05
+  - 9.868681391343435e-05
+  joint: right_shoulder_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_shoulder_roll_link
+  parent: right_shoulder_pitch_link
+  position:
+  - 0.0
+  - -0.038
+  - -0.013831
+  quaternion:
+  - 0.9902682191424201
+  - 0.13917203079821713
+  - 0.0
+  - 0.0
+  joint: right_shoulder_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_shoulder_yaw_link
+  parent: right_shoulder_roll_link
+  position:
+  - 0.0
+  - -0.00624
+  - -0.1032
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_shoulder_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_elbow_link
+  parent: right_shoulder_yaw_link
+  position:
+  - 0.015783
+  - 0.0
+  - -0.080518
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_elbow_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_wrist_roll_link
+  parent: right_elbow_link
+  position:
+  - 0.1
+  - -0.00188791
+  - -0.01
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_wrist_roll_joint
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_wrist_pitch_link
+  parent: right_wrist_roll_link
+  position:
+  - 0.038
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_wrist_pitch_joint
+  axis:
+  - 0.0
+  - 1.0
+  - 0.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+- name: right_wrist_yaw_link
+  parent: right_wrist_pitch_link
+  position:
+  - 0.051
+  - 0.0
+  - 0.0
+  quaternion:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  joint: right_wrist_yaw_joint
+  axis:
+  - 0.0
+  - 0.0
+  - 1.0
+  anchor:
+  - 0.0
+  - 0.0
+  - 0.0
+  reference: 0.0
+source_mjcf_sha256: 39960c4d025e1d74fe151efe6bccafd3e9407a42ea42dda1321da254063ddc48

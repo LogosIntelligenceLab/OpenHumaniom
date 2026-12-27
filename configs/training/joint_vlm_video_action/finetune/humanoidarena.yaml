@@ -1,0 +1,87 @@
+version: 1
+kind: training
+includes:
+  - configs/presets/training/joint_vlm_video_action/humaniom_benchmark.yaml
+
+experiment:
+  domain: humanoidarena
+  recipe_name: humanoidarena
+  dataset_name: humanoidarena
+  exp_name: humanoidarena_joint
+  output_dir: runs/humanoidarena/joint
+
+batch:
+  per_node: 128
+  global: 128
+  per_device_train: 16
+
+model:
+  initialization:
+    path: checkpoints/humaniom-base
+    reset_action_state_projections: true
+  vla:
+    motion_action_layout: arena_refpose_40
+  action_head:
+    max_dim: 40
+
+identity:
+  dataset_specific_mlp_enabled: false
+
+data:
+  sources:
+    - id: arena
+      manifest: experiments/humanoidarena/data-sonic.yaml
+      split:
+        mode: train_only
+        eval_enabled: false
+  video:
+    height: 192
+    width: 256
+    shuffle_multiview_order: true
+    transform: camera_aware_light_aug
+  action:
+    layout: arena_refpose_40
+    future_steps: 20
+  state:
+    max_dim: 64
+  norm:
+    action_path: experiments/humanoidarena/norm/action.json
+    state_path: experiments/humanoidarena/norm/state.json
+  optional_paths:
+    camera_info_path: experiments/humanoidarena/camera_info.yaml
+  indexed_multi_source:
+    catalog:
+      workers: 1
+      cache_dir: runs/humanoidarena/cache/catalog
+    lerobot_index:
+      cache_dir: runs/humanoidarena/cache/index
+    mixed_source_batch: true
+
+dataloader:
+  repo_homogeneous_batch_sampler:
+    enabled: true
+    alpha: 0.0
+    min_prob: 0.0
+
+serving:
+  profile: configs/inference/humanoidarena/unified_training_checkpoint.yaml
+
+training:
+  train_epochs: null
+  max_steps: null
+  save_strategy: epoch
+  save_steps: 1
+  save_total_limit: 2
+  eval_strategy: "no"
+
+optimizer:
+  learning_rate: 5.0e-05
+  warmup_steps: 0
+  warmup_ratio: 0.01
+  lr_scheduler_type: warmup_stable_decay
+  parameter_groups:
+    generator_learning_rate: 5.0e-05
+    bridge_learning_rate: 0.0001
+
+deepspeed:
+  config: configs/deepspeed/ds_zero2_500m.json

@@ -1,0 +1,13 @@
+task: G1
+reader: indexed
+shape: {height: 320, width: 480, state: 44, action: 48}
+sampling:
+  batch: 256
+  steps_per_epoch: 5229
+  train_samples: 1334767
+  eval_samples: 9237
+  buckets: 27
+root: g1/household25
+files:
+  config: flash_initial.json
+  projection: projection.json

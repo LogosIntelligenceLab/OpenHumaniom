@@ -1,0 +1,24 @@
+version: 1
+kind: training
+includes:
+  - configs/training/joint_vlm_video_action/finetune/simple_humaniom_single.yaml
+
+experiment:
+  recipe_name: simple_humaniom_joint
+  exp_name: simple_joint16
+  output_dir: runs/simple/joint16
+
+batch:
+  global: 128
+  per_node: 128
+
+data:
+  indexed_multi_source:
+    catalog:
+      cache_dir: runs/simple/cache/joint16/catalog
+    lerobot_index:
+      cache_dir: runs/simple/cache/joint16/index
+
+training:
+  max_steps: 40000
+  eval_subset_size: 16

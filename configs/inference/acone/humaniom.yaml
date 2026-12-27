@@ -1,0 +1,31 @@
+tasks:
+  humaniom-balls: Push the balls on the conveyor belt into the box.
+  humaniom-box: Pick up the objects on the table one by one and place them into the box.
+  humaniom-both: Pick up the objects on the table one by one and place them into the box, and push the balls on the conveyor
+    belt into the box, in either order.
+launch:
+  gpu: 0
+  port: 10785
+robot:
+  key: acone
+  layout: acone_raw30_quat_wxyz_absolute
+  fps: 30
+  execution_steps: 48
+workflow:
+  rtc: true
+  rtc_mode: continuous
+  rtc_prefix_steps: 6
+  rtc_max_observation_age_s: 0.067
+models:
+  unified_native:
+    acone_tcp_urdf: null
+    loader: humaniom.serve.loaders.acone_tcp14:load
+    native_robot: arx_ac_one_dual_arm_lift_platform-soft_parallel_gripper
+    dataset_mlp_name: ACone
+    horizon: 48
+    denoise_steps: 2
+    seed: 42
+    cpu_threads: 4
+    prepared_observations: true
+    rtc_supported: true
+    warmup_in_handler: true

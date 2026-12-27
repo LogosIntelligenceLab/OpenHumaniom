@@ -1,0 +1,24 @@
+version: 1
+kind: inference
+loader:
+  key: humano_g1_sonic_dex3_v1
+adapter:
+  key: humano_sonic64_dex3_14_v1
+video:
+  height: 288
+  width: 480
+image:
+  mapping:
+    observation.images.ego_view: 64
+  order: [observation.images.ego_view]
+reasoner:
+  image_keys: [observation.images.ego_view]
+policy:
+  robot_name: unitree_g1_dex3
+artifacts:
+  text_embeddings:
+    required: false
+performance:
+  video_denoise_steps: 5
+runtime:
+  seed: 42

@@ -1,0 +1,11 @@
+include: g1.yaml
+
+experiment:
+  output_dir: work_dirs/g1_lerobot
+
+data:
+  manifest: experiments/real_robot/data-g1-lerobot.yaml
+
+training:
+  # Five epochs with one global-batch tail per camera group.
+  max_steps: 26080

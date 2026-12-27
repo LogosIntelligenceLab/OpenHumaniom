@@ -1,0 +1,8 @@
+version: 1
+kind: dataset_plan
+sources:
+  - id: simple16
+    manifest: experiments/simple/data-simple16.yaml
+    split:
+      mode: train_only
+      eval_enabled: false

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_wbc</name>
+  <version>0.1.0</version>
+  <description>G1 WBC control core and policy runtime.</description>
+  <maintainer email="maintainer@example.com">Project Maintainers</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>yaml-cpp</depend>
+  <depend>eigen</depend>
+  <depend>robot_common</depend>
+  <depend>rclcpp</depend><depend>std_msgs</depend><depend>nlohmann_json</depend>
+  <depend>robot_interfaces</depend>
+  <depend>robot_unitree</depend>
+
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,32 @@
+mm_datasets: []
+native_video_datasets: []
+lerobot_datasets:
+  - &sonic
+    repo_id: HOI_football/sonic_refpose_v3_1
+    plugin: arena_refpose
+    root: ${HUMANIOM_ARENA_ROOT:-datasets/HumanoidArena_datasets_v3_1}
+    tag: arena_refpose
+    robot_name: unitree_g1
+    meta:
+      control_profile: arena_refpose_v31
+      robot_embedding_name: unitree_g1_dex3
+      rgb_decoder: torchcodec
+    select_video_keys: [observation.images.front]
+    select_state_keys: [observation.state]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [observation.state]
+    require_state_input: true
+    state_mode: MEAN_STD
+  - <<: *sonic
+    repo_id: HOI_double_desk/sonic_refpose_v3_1
+  - <<: *sonic
+    repo_id: HOI_pp_box/sonic_refpose_v3_1
+  - <<: *sonic
+    repo_id: HSI_open_door/sonic_refpose_v3_1
+  - <<: *sonic
+    repo_id: HSI_sit_sofa/sonic_refpose_v3_1
+  - <<: *sonic
+    repo_id: HSI_boxing/sonic_refpose_v3_1
+  - <<: *sonic
+    repo_id: HSI_vision_navi/sonic_refpose_v3_1

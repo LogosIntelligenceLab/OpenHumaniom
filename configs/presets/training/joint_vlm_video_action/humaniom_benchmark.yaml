@@ -1,0 +1,319 @@
+# humaniom fine-tuning defaults for SIMPLE.
+version: 1
+kind: training
+
+task:
+  name: joint_vlm_video_action
+  execution:
+    profile: stateless_reasoner
+
+recipe:
+  phase: finetune
+
+runtime:
+  worker_env:
+    NCCL_DEBUG: ${env:NCCL_DEBUG,WARN}
+    TORCH_NCCL_AVOID_RECORD_STREAMS: '1'
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    TORCHDYNAMO_DISABLE: '1'
+    TORCH_COMPILE_DISABLE: '1'
+    TORCHINDUCTOR_COMPILE_THREADS: '1'
+    LEROBOT_SKIP_TIMESTAMP_SYNC: '1'
+    HUMANIOM_HF_CACHE_ROOT: ${project_env:HF_CACHE_ROOT,work_dirs/cache/huggingface}
+    HUMANIOM_ENABLE_PROFILE: ${project_env:ENABLE_PROFILE,False}
+    OMP_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    TOKENIZERS_PARALLELISM: 'false'
+    MALLOC_ARENA_MAX: '2'
+    HUMANIOM_LAZY_USE_VIRTUAL_FRAME_MAP: '1'
+    HUMANIOM_LAZY_VALIDATE_FILES_ON_INIT: '0'
+    HUMANIOM_LAZY_PARQUET_CACHE_SIZE: '4'
+    HUMANIOM_FLAT_DATASET_GLOBAL_PARQUET_CACHE_SIZE: '16'
+    HUMANIOM_LAZY_BAD_EPISODE_CACHE_SIZE: '128'
+    HUMANIOM_LAZY_BAD_VIDEO_CACHE_SIZE: '128'
+    HUMANIOM_LAZY_BAD_PARQUET_CACHE_SIZE: '128'
+    HUMANIOM_LAZY_DECODE_TIMEOUT: '12'
+    HUMANIOM_LAZY_DECODE_BACKEND: process
+    HUMANIOM_LAZY_DECODE_IPC_TIMEOUT: '10'
+    HUMANIOM_LAZY_DECODE_PROCESS_MAX_REQUESTS: '1000'
+    HUMANIOM_LAZY_DECODE_PROCESS_MAX_REQUESTS_JITTER: '200'
+    HUMANIOM_LAZY_DECORD_NODE_MAX_CONCURRENT: '24'
+    HUMANIOM_LAZY_DECORD_SEMAPHORE_TIMEOUT: '5'
+    HUMANIOM_LAZY_DECODE_TRANSIENT_VIDEO_COOLDOWN_S: '60'
+    HUMANIOM_LAZY_DECODE_TRANSIENT_VIDEO_COOLDOWN_CACHE_SIZE: '2048'
+    HUMANIOM_LAZY_DECODE_FAIL_SLEEP_S: '0.5'
+    HUMANIOM_LAZY_DECODE_FAIL_SLEEP_MAX_S: '8'
+    HUMANIOM_LAZY_DECODE_FAIL_BACKOFF: '1'
+    HUMANIOM_LAZY_DECODE_GC_ON_FAIL: '1'
+    HUMANIOM_LAZY_DECODE_MALLOC_TRIM_ON_FAIL: '1'
+    HUMANIOM_LAZY_DECODE_CLEAR_PARQUET_CACHE_ON_FAIL: '1'
+    HUMANIOM_INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK: ${project_env:INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK,True}
+    HUMANIOM_INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_MAX_ATTEMPTS: ${project_env:INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_MAX_ATTEMPTS,3}
+    HUMANIOM_INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_COOLDOWN_S: ${project_env:INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_COOLDOWN_S,60}
+    HUMANIOM_INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_CACHE_SIZE: ${project_env:INDEXED_MULTI_SOURCE_CROSS_ROUTE_FALLBACK_CACHE_SIZE,256}
+    HUMANIOM_INDEXED_LEROBOT_RUNTIME_ROOT_ALIASES: ${project_env:INDEXED_LEROBOT_RUNTIME_ROOT_ALIASES,}
+
+experiment:
+  suffix: humaniom
+  run_name: null
+  seed: 42
+
+batch:
+  per_node: 64
+  per_device_eval: 1
+  gradient_accumulation_steps: 1
+
+data:
+  execution:
+    kind: paired_joint_batch
+  selection:
+    split_json: null
+    split_apply_tags: []
+    eval_lerobot_tags: []
+  video:
+    fps: 10
+    future_frames: 16
+    sparse_history_frames: 0
+    sparse_history_fps: 4
+    sparse_history_simulate_short_history_prob: 0.05
+    multiview_layout: time
+    source_sizes: null
+  action:
+    target_fps: 50
+    future_steps: 80
+    history_steps: 0
+    add_joint: false
+  state:
+    normalization_mode: MEAN_STD
+    horizon: 1
+    anchor: current
+    missing_policy: error
+  norm:
+    ignore_missing: false
+    auto_compute: false
+    skip_action_semantics_validation: false
+    by_robot: false
+    identity_robot_names: []
+    method: mean_std
+  text_embeddings:
+    path: null
+    auto_build: false
+    batch_size: 8
+    max_length: 128
+    dim: 4096
+    use_precomputed: false
+    required: false
+    format: indexed
+    indexed_lru_size: 0
+    startup_coverage_mode: cache_only
+    disable_language: false
+    fallback_prompt: The robot is operating
+    paths: []
+  optional_paths:
+    video_size_map_path: null
+  loader:
+    lazy: true
+    video_backend: decord
+    torchcodec_decoder_cache_size: 32
+    clip_anchor_stride: 1
+    lazy_video_backend: ${data.loader.video_backend}
+    lazy_video_reader_threads: 1
+    lazy_video_reader_log_level: panic
+    lazy_video_reader_resize_algo: fast_bilinear
+    lazy_video_reader_with_fallback: seek
+  backend: indexed_multi_source
+  indexed_multi_source:
+    catalog:
+      fallback_path: null
+      workers: 8
+      rebuild: false
+    lerobot_index:
+      workers: 8
+      rebuild: false
+      route_state_cache_size: 8
+  views:
+    third_view_id_start: 0
+    first_view_id_start: 64
+    unknown_view_id_start: 128
+  batch_schema: joint_vlm_video_action_v1
+  reasoner:
+    pad_token_id: 248044
+
+model:
+  family: unified
+  variant: qwen3_5_ltx_moe
+  vla:
+    variant: motion_parallel
+    disable_motion_expert: false
+    detach_video_kv: false
+  action_head:
+    hidden_size: 1024
+    num_heads: 16
+    num_layers: 28
+    mlp_ratio: 1.0
+    modulation_rank: 0
+    pos_emb_max_t: 80
+  state_input:
+    enabled: true
+  video:
+    max_view_embeddings: 256
+    use_view_embedding: true
+    concat_view_embedding: true
+    view_embedding_dim: 16
+    cross_view_attention:
+      enabled: true
+      batched_grouped: true
+      layers:
+      - 0
+      - 2
+      - 4
+      - 7
+      - 8
+      - 10
+      - 12
+      - 15
+      - 17
+      - 19
+      - 20
+      - 23
+      - 25
+      - 27
+  initialization:
+    enabled: true
+    ckpt: auto
+    reset_action_state_projections: true
+  robot_embed_enabled: true
+  ignore_action_head_mismatched_sizes: false
+  ltx:
+    state_conditioning_mode: action_prefix
+    variant: ltxv_2b
+    load_pretrained: false
+    transformer_layers: 28
+    latent_channels: 128
+    freeze_vae: true
+    sample_posterior: true
+    vae_dtype: bf16
+    decode_timestep: 0.05
+    decode_noise_scale: 0.025
+    gradient_checkpointing: true
+    compile_vae_encode: false
+    compile_dit: false
+    rope:
+      mode: shared_axes_v1
+  unified:
+    architecture_mode: bridged_dual_tower_v1
+    layer_map: identity_24_to_first_24
+    reasoner_prefix_block_count: 24
+    generator_tail_without_reasoner_prefix: 4
+    capture_point: pre_mixer_normalized_hidden
+    bridge_initialization: repeat_scaled_ltx_kv_v1
+    enable_thinking: false
+    autoregressive_reasoning: false
+    prefix_position_mode: none_v1
+    t5_text_conditioning_enabled: false
+    attention_backend: flash_attention_2
+    reasoner_state:
+      mode: stateless
+      scope: request
+      use_cache: false
+      past_key_values: none
+      persist_across_control_steps: false
+      bridge_history_mode: current_turn_only
+  freeze:
+    reasoner: true
+    vae: true
+
+diffusion:
+  action_noise_multiplier: 1.0
+  action_sigma_min: 0.0
+  action_sigma_max: 1.0
+  action_train_sigma_min: 0.0
+  action_train_sigma_max: 1.0
+  action_sampling_distribution: uniform_index
+  action_hybrid_uniform_ratio: 0.0
+  action_hybrid_uniform_lower: 1.0
+  action_hybrid_uniform_upper: 85.0
+  action_lognormal_mean: 1.38629436112
+  action_lognormal_std: 1.2
+  true_shared_base_sigma: false
+  video_noise_multiplier: 1.0
+  video_high_sigma_ratio: 0.0
+  action_loss_weight: 1.0
+  video_loss_weight: 1.0
+  video_snr_shift: 5.0
+  action_snr_shift: 5.0
+  share_video_action_timestep: false
+  train_cfg_unconditional_prompt: ''
+  train_cfg_text_dropout_prob: 0.1
+
+dataloader:
+  num_workers: 6
+  prefetch_factor: 2
+  persistent_workers: false
+  pin_memory: true
+  eval_num_workers: 0
+  repo_homogeneous_batch_sampler:
+    enabled: true
+    alpha: 0.8
+    min_prob: 0.0
+  fetch_timeout: 120
+  rebuild_warmup_timeout: 180
+  hard_worker_shutdown: true
+  worker_shutdown_grace_timeout: 5
+  worker_stack_dump: true
+  max_consecutive_rebuild_failures: 2
+  rank_ready_guard: true
+  rank_ready_guard_max_fetch_retries: 0
+  rank_ready_guard_max_global_skips: 100
+  rank_ready_guard_log_every: 1
+  retain_workers_on_collate_shape_error: true
+  worker_memory_guard: true
+  worker_memory_threshold_pct: 99
+  worker_memory_effective_guard: true
+  async_device_prefetch: false
+  device_prefetch_depth: 1
+
+training:
+  video_conditioning:
+    strategy: frame_replace
+    on_first_frame: true
+  eval_only: false
+  eval_skip_numeric_metrics: false
+  log_steps: 10
+  logging_steps: null
+  eval_save_videos: true
+  eval_save_gt: true
+  eval_num_videos: 0
+  eval_save_video_fps: 0
+  eval_video_sample_strategy: default
+  eval_video_fixed_indices: null
+  eval_video_denoised_steps: 5
+  eval_video_guidance: 1.0
+  eval_video_seed: 0
+  eval_log_videos_to_tensorboard: true
+  action_eval_stride: 300
+  eval_openloop_strict: false
+  log_action_timestep_buckets: false
+  train_eval_subset_size: 0
+  save_strategy: steps
+  report_to: tensorboard
+  ddp_timeout: 14400
+  smoke_test: false
+  smoke_test_steps: 1
+  skip_eval_dataset: false
+  eval_source_coverage_max_samples: 0
+  checkpoint_publication: atomic
+
+optimizer:
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  bf16: true
+  tf32: true
+  fp16: false
+
+serving:
+  profile: null
+  portable_text_embeddings:
+    path: null
+    use_training_cache: false

@@ -1,0 +1,43 @@
+includes:
+  - configs/presets/training/joint_vlm_video_action/real_robot.yaml
+
+runtime:
+  gpu_memory_gib:
+    H100: 75
+
+experiment:
+  output_dir: work_dirs/g1
+
+data:
+  robot: G1
+  manifest: experiments/real_robot/data-unitree-g1.yaml
+  video:
+    height: 320
+    width: 480
+
+model:
+  vla:
+    motion_action_layout: unitree_g1_mimiclite36_revo2_12
+  action_head:
+    max_dim: 48
+    expert_channels: [26, 22]
+  state_input:
+    max_dim: 44
+
+batch:
+  per_device_train: 16
+
+training:
+  num_workers: 2
+  max_steps: 26145
+  rtc_prefix_steps: [15, 25]
+  spatial_forcing:
+    enabled: true
+    weight: 0.1
+
+optimizer:
+  min_lr_rate: 0.0
+  learning_rate: 3.0e-05
+  warmup_steps: 1046
+  parameter_groups:
+    bridge_learning_rate: 3.0e-05

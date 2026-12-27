@@ -1,0 +1,11 @@
+task: ACone
+reader: lerobot_v21
+root: acone
+layout: acone_tcp14
+shape: {height: 256, width: 320, state: 14, action: 14}
+state_key: observation.state
+action_key: action
+video_keys:
+  - observation.images.head
+  - observation.images.wrist_l
+  - observation.images.wrist_r

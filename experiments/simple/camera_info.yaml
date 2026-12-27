@@ -1,0 +1,8 @@
+version: 1
+strict: true
+datasets:
+  - dataset: data-simple16.yaml
+    third_view_camera_keys: [observation.images.egocentric]
+    first_view_camera_keys: []
+    reference_camera: observation.images.egocentric
+    physical_view: first_person_head

@@ -1,0 +1,7 @@
+reader: recorded
+root: .
+files:
+  episodes: data/index.json
+  trajectories: data/packed.npy
+  norm: fullnorm.json
+  rgb: data/rgb/settings.json

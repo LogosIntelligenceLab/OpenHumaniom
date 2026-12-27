@@ -1,0 +1,35 @@
+{
+  "console": {
+    "launch": "【真机推理】{label} | {steps} 步 · RTC P{prefix}",
+    "task_labels": {
+      "spread_bedding_then_pillow": "铺床并把枕头放到床上",
+      "blue_towel_washer_then_white_towel_basket": "蓝毛巾放入洗衣机，白毛巾放入篮子",
+      "fridge_drink_to_counter": "开冰箱取饮品并放到台面"
+    },
+    "task": "任务 #{number} {label}",
+    "started": "【推理中】{task} | → 完成并 Reset",
+    "started_continuous": "【推理中】{task} | → 直接切换到 #{number} {label}",
+    "completed": "【Reset 中】已完成 {task} | 下一项 {next_task}",
+    "retry": "【Reset 中】{task} | 复位后重试本任务",
+    "start_suffix": " | → 开始",
+    "waiting": "【待开始】{task}{suffix}",
+    "rtc_retry": "【RTC 重取观测】上一块回复迟到，正在从当前画面和状态重新请求。",
+    "velocity": "【速度模式】M 切换到 VLA。",
+    "vla_task": "【VLA 就绪】{task} | → 开始",
+    "vla_ready": "【VLA 就绪】→ 开始，← Reset。",
+    "sequence_position": "第 {position}/{count} 项 · {title}",
+    "stages": {
+      "feedback_s": "反馈",
+      "keyboard_s": "键盘",
+      "camera_s": "相机",
+      "session_step_s": "控制计算",
+      "diagnostics_s": "诊断",
+      "send_s": "发送"
+    },
+    "late": "晚 {delay:.0f} ms，上拍最长为{stage} {duration:.0f} ms",
+    "overrun": "时序超限",
+    "paused": "【控制暂停】{detail}。WBC 保持，按 → 重试。",
+    "single_running": "【推理中】{task} | ← 复位并暂停",
+    "single_paused": "【已暂停】{task} | → 开始"
+  }
+}

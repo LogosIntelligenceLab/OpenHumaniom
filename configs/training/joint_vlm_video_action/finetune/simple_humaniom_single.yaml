@@ -1,0 +1,78 @@
+# Shared SIMPLE defaults. The task recipe replaces the joint manifest and norms.
+version: 1
+kind: training
+
+includes:
+- configs/presets/training/joint_vlm_video_action/humaniom_benchmark.yaml
+
+experiment:
+  domain: simple
+  recipe_name: simple_humaniom_single
+  dataset_name: simple16_amo
+  exp_name: simple_humaniom_single
+  output_dir: work_dirs/simple/${experiment.exp_name}
+
+batch:
+  per_device_train: 16
+  global: 64
+
+data:
+  video:
+    height: 224
+    width: 384
+    shuffle_multiview_order: true
+    transform: camera_aware_light_aug
+  action:
+    layout: simple_36
+  state:
+    max_dim: 32
+  norm:
+    action_path: experiments/simple/norm/action.json
+    state_path: experiments/simple/norm/state.json
+  optional_paths:
+    camera_info_path: experiments/simple/camera_info.yaml
+  indexed_multi_source:
+    catalog:
+      cache_dir: work_dirs/cache/simple16/task_text_v1/catalog
+    lerobot_index:
+      cache_dir: work_dirs/cache/simple16/task_text_v1/index
+    mixed_source_batch: true
+  plan: experiments/simple/data-simple16-plan.yaml
+  sources: null
+
+model:
+  vla:
+    motion_action_layout: simple_36
+  action_head:
+    max_dim: 36
+  initialization:
+    path: ${project_env:SIMPLE_CHECKPOINT,checkpoints/humaniom-base}
+
+identity:
+  dataset_specific_mlp_enabled: false
+
+serving:
+  profile: configs/inference/simple/unified_training_checkpoint.yaml
+
+training:
+  train_epochs: null
+  max_steps: 10000
+  save_steps: 500
+  eval_steps: 2000
+  eval_strategy: steps
+  eval_subset_size: 1
+  save_total_limit: 6
+  eval_from_train_subset: true
+  eval_one_sample_per_source: true
+
+optimizer:
+  learning_rate: 5.0e-05
+  warmup_steps: 1000
+  warmup_ratio: 0.0
+  lr_scheduler_type: warmup_stable_decay
+  parameter_groups:
+    generator_learning_rate: 5.0e-05
+    bridge_learning_rate: 0.0001
+
+deepspeed:
+  config: configs/deepspeed/ds_zero2_500m.json

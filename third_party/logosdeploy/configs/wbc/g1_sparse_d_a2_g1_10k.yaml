@@ -1,0 +1,55 @@
+# sparse_d_10k; independent checkpoint release, Sparse Relocate with actor feedback.
+robot: g1
+rl_rate: 50
+robot_io: inline
+robot_interface: br0
+realtime: true
+control_status:
+  namespace: ''
+  rate_hz: 50
+controller_ros:
+  topic: /pico/controllers
+  stale_after_s: 0.5
+  reliable: true
+policies:
+  velocity:
+    type: velocity
+    policy_config: ../../checkpoints/velocity/policy.yaml
+  sparse:
+    type: sparse
+    policy_config: ../../checkpoints/wbc-releases/20261108/sparse_d_10k/policy.yaml
+    motion_backend: ros
+    root_mode: relocate
+flow:
+  initial_state: passive
+  reference_policy: sparse
+  states:
+    passive:
+      type: passive
+      transitions:
+        fixstand:
+        - vr:x+y
+    fixstand:
+      type: stand
+      ramp_s: 2.0
+      transitions:
+        passive:
+        - vr:a+b+x+y
+        velocity:
+        - vr:y+b
+    velocity:
+      type: policy
+      policy: velocity
+      transitions:
+        passive:
+        - vr:a+b+x+y
+        sparse:
+        - vr:a+b
+    sparse:
+      type: policy
+      policy: sparse
+      transitions:
+        passive:
+        - vr:a+b+x+y
+        velocity:
+        - vr:y+b

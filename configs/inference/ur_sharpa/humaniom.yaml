@@ -1,0 +1,33 @@
+tasks:
+  close_zipper: '{"global_task":"Close the zipper on the fabric pouch."}'
+  erase_whiteboard: '{"global_task":"Pick up the eraser and wipe the marks off the whiteboard."}'
+  pnp_fruits: '{"global_task":"Pick up the fruits and vegetables and place them in the bowl."}'
+  split_cups: '{"global_task":"Hold the stack of cups with one hand and separate one cup with the other."}'
+  transfer_liquid: '{"global_task":"Use the dropper to transfer the blue liquid from the Erlenmeyer flask into the beaker."}'
+  unscrew_bottle: '{"global_task":"Hold the bottle with one hand and unscrew its cap with the other."}'
+launch:
+  gpu: 1
+  port: 10824
+robot:
+  key: ur_sharpa
+  layout: ur_sharpa_tcp12_hands44_absolute
+  fps: 30
+  execution_steps: 48
+workflow:
+  rtc: true
+  rtc_mode: continuous
+  rtc_prefix_steps: 12
+  rtc_max_observation_age_s: 0.25
+models:
+  unified_native:
+    loader: humaniom.serve.loaders.sharpa_humaniom:load
+    native_robot: ur_sharpa
+    ur_sharpa_control_variant: c
+    dataset_mlp_name: Sharpa
+    horizon: 48
+    denoise_steps: 2
+    seed: 42
+    cpu_threads: 4
+    prepared_observations: true
+    rtc_supported: true
+    warmup_in_handler: true

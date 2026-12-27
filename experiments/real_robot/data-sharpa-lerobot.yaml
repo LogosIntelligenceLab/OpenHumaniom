@@ -1,0 +1,11 @@
+task: Sharpa
+reader: lerobot_v21
+root: sharpa
+layout: sharpa_tcp56
+shape: {height: 256, width: 320, state: 56, action: 56}
+state_key: observation.state
+action_key: action
+video_keys:
+  - observation.images.top
+  - observation.images.wrist_l
+  - observation.images.wrist_r

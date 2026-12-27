@@ -1,0 +1,275 @@
+mm_datasets: []
+native_video_datasets: []
+lerobot_datasets:
+  - repo_id: G1WholebodyBendHandoverTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyBendHandoverTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyBendPickAndPlaceTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyBendPickAndPlaceTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyBendPickMP-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyBendPickMP-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyBendPickTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyBendPickTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyCloseDoorTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyCloseDoorTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyHandoverTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyHandoverTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyLocomotionPickBetweenTablesTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyLocomotionPickBetweenTablesTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyOpenFaucetTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyOpenFaucetTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyOpenOvenTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyOpenOvenTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyOpenTrashCanTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyOpenTrashCanTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyPickAndBendPlaceMP-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyPickAndBendPlaceMP-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyPickAndPlaceAndHugContainerTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyPickAndPlaceAndHugContainerTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyPushOfficeChairTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyPushOfficeChairTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyTabletopGraspMP-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyTabletopGraspMP-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyTabletopHandoverMP-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyTabletopHandoverMP-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42
+  - repo_id: G1WholebodyXMovePickTeleop-v0
+    plugin: simple
+    root: ${HUMANIOM_SIMPLE_DATA_ROOT:-datasets/simple}
+    tag: simple.amo.G1WholebodyXMovePickTeleop-v0
+    robot_name: unitree_g1
+    meta:
+      control_profile: simple_amo_absolute_36
+    select_video_keys: [observation.images.egocentric]
+    select_state_keys: [states]
+    select_action_keys: [action]
+    use_state_input: true
+    state_input_keys: [states]
+    require_state_input: true
+    state_mode: MEAN_STD
+    selection:
+      sample_fraction: 1.0
+      sample_seed: 42

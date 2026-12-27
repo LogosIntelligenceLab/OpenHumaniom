@@ -1,0 +1,9 @@
+{
+  "name": "sparse_d_10k",
+  "checkpoint_sha256": "eced864e506ef65c0ce2d729b1051056709f6e541ff239fe676c7b5df03de050",
+  "source_mjcf_sha256": "39960c4d025e1d74fe151efe6bccafd3e9407a42ea42dda1321da254063ddc48",
+  "exporter_sha256": "10b67f2acb2361f5bfc4f6388a41564fddf8afad846ff437aeb4fdd0c2a1d9b8",
+  "original_onnx_sha256": "0972a9370f34aeed82a21e941af6d64caf0c6ae8608bb3ef9dd51cf9f49b303b",
+  "upstream_provenance_sha256": "62c771cd3e2220502d0a830ee9b265c65d8886c3d6dbbabab128cb7acd1e7511",
+  "deployment_changes": "Removed exporter stack traces from ONNX node metadata and omitted local paths from this summary. Graph operations and learned tensors are unchanged."
+}

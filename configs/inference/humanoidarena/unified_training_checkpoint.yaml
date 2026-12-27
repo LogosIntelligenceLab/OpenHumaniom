@@ -1,0 +1,24 @@
+version: 1
+kind: inference
+loader:
+  key: arena_sonic_v31
+adapter:
+  key: arena_refpose_40
+video:
+  height: 192
+  width: 256
+image:
+  mapping:
+    observation.images.front: 0
+  order: [observation.images.front]
+reasoner:
+  image_keys: [observation.images.front]
+policy:
+  robot_name: unitree_g1_dex3
+artifacts:
+  text_embeddings:
+    required: false
+performance:
+  video_denoise_steps: 5
+runtime:
+  seed: 42

@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/Livioni/OmniVGGT-official",
+  "source_commit": "c8cbfc6bcd57a07bf08a1f97804da9827847af8c",
+  "aggregator_sha256": "c658e2a7bcfdd809512677a3a93b5cad4d165af73fd61a087f42b7a801bdc841",
+  "weights_repo": "Livioni/OmniVGGT",
+  "weights_revision": "29c676258c17b950afc3f19daa62d726bc331116",
+  "weights_file": "OmniVGGT.safetensors"
+}

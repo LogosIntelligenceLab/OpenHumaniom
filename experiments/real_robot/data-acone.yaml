@@ -1,0 +1,5 @@
+include: data-recorded.yaml
+task: ACone
+shape: {height: 256, width: 320, state: 14, action: 14}
+files:
+  views: ACone.index

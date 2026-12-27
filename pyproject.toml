@@ -1,0 +1,104 @@
+[project]
+name = "humaniom"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+description = "humaniom - Video-Action Model"
+
+dependencies = [
+    # ==================== Core ML ====================
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "transformers==5.15.1",
+    "accelerate>=1.12,<1.15",
+    "diffusers==0.35.2",
+    "einops>=0.8,<1",
+    # ==================== Data ====================
+    "numpy==1.26.4",
+    "pandas==2.3.3",
+    "datasets==3.6.0",
+    "pyarrow>=22.0",
+    "safetensors>=0.4.5,<0.9",
+    "scipy==1.13.1",
+    # ==================== Vision / Video ====================
+    "opencv-python-headless==4.11.0.86",
+    "pillow>=11.3",
+    "imageio>=2.37",
+    "av>=16.0",
+    "decord==0.6.0",
+    # ==================== NLP / Tokenization ====================
+    "sentencepiece==0.2.1",
+    "tokenizers==0.22.1",
+    # ==================== Infra ====================
+    "huggingface-hub>=0.35,<2.0",
+    # ==================== API / Server ====================
+    "requests==2.32.5",
+    "msgpack>=1.1,<2",
+    "websockets==16.0",
+    # ==================== Monitoring ====================
+    # This release supports the modern protobuf JSON API used by HParams.
+    "tensorboard==2.21.0",
+    # ==================== Config / Logging / Utils ====================
+    "pyyaml>=6.0",
+    "rich>=14.0",
+    "tqdm>=4.67",
+    "packaging>=25.0",
+    "typing-extensions>=4.12,<5",
+]
+
+[project.optional-dependencies]
+distributed = ["deepspeed==0.18.3", "nvidia-ml-py"]
+robot-training = ["fla-core==0.6.0"]
+video-reader = ["video-reader-rs-next==1.1.0.post1", "zstandard>=0.23"]
+g1 = [
+    "loguru>=0.7,<1",
+    "pyzmq==27.1.0",
+]
+unified = [
+    "lerobot==0.3.3",
+    "huggingface-hub>=1.5,<2.0",
+    "safetensors>=0.8,<0.9",
+    "accelerate==1.14.0",
+    "flash-attn>=2.8.3,<2.9",
+]
+dev = [
+    "pytest>=9.0",
+    "ruff>=0.14",
+    "ipython>=8.37",
+    "jsonschema>=4.23",
+]
+
+[dependency-groups]
+runtime = [
+    "humaniom[unified,distributed,video-reader,g1,robot-training]",
+    "mujoco==3.13.0",  # ACone policy server
+]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["humaniom", "humaniom.*", "deployment", "deployment.*", "configs", "experiments"]
+
+[tool.setuptools.package-data]
+humaniom = ["serve/wbc/logos_native/*.cpp", "serve/wbc/logos_native/CMakeLists.txt"]
+configs = [
+    "deepspeed/*.json", "dependencies/*.json", "evaluation/*.yaml",
+    "training/**/*.yaml", "presets/training/**/*.yaml",
+    "inference/simple/*.yaml", "inference/humano/*.yaml",
+    "inference/acone/humaniom.yaml", "inference/ur_sharpa/humaniom.yaml",
+    "inference/humanoid/g1_demo_split.json", "inference/humanoid/operator_text.json",
+    "inference/humanoid/wbc_contracts/*.json",
+]
+experiments = ["humano/*.yaml", "real_robot/*.yaml", "simple/*.yaml", "simple/norm/*.json", "simple/humaniom-single/tasks.yaml"]
+
+[tool.setuptools.exclude-package-data]
+configs = ["**/*.local.yaml"]
+
+[tool.uv]
+default-groups = ["runtime"]
+extra-index-url = ["https://download.pytorch.org/whl/cu128"]
+index-strategy = "unsafe-best-match"
+
+[tool.uv.extra-build-dependencies]
+flash-attn = ["torch==2.7.1", "numpy==1.26.4", "packaging>=25.0", "ninja", "psutil"]
+deepspeed = ["torch==2.7.1", "numpy==1.26.4"]

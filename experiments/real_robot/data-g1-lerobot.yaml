@@ -1,0 +1,16 @@
+task: G1
+reader: lerobot_v21
+root: g1
+layout: unitree_g1_mimiclite36_revo2_12
+shape: {height: 320, width: 480, state: 44, action: 48}
+source_scale: [3, 8]
+state_key: observation.state
+action_key: action
+camera_hw:
+  observation.images.head_left: [800, 928]
+  observation.images.left_wrist_rgb: [720, 1280]
+  observation.images.right_wrist_rgb: [720, 1280]
+sources:
+  head: [observation.images.head_left]
+  head_left_wrist: [observation.images.head_left, observation.images.left_wrist_rgb]
+  head_both_wrists: [observation.images.head_left, observation.images.left_wrist_rgb, observation.images.right_wrist_rgb]

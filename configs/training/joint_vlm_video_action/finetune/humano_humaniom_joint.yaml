@@ -1,0 +1,90 @@
+# HUMANO-Joint, 4 nodes x 8 GPUs x 8 samples.
+version: 1
+kind: training
+includes:
+- configs/presets/training/joint_vlm_video_action/humaniom_benchmark.yaml
+runtime:
+  paths:
+    humano_dir: work_dirs/humano
+experiment:
+  domain: humano
+  recipe_name: humano_humaniom_joint
+  dataset_name: humano100_id5000
+  exp_name: humano_joint
+  output_dir: ${runtime.paths.humano_dir}/training
+batch:
+  global: 256
+  per_device_train: 8
+identity:
+  dataset_specific_mlp_enabled: false
+model:
+  initialization:
+    path: checkpoints/humaniom-base
+  action_head:
+    max_dim: 78
+  vla:
+    motion_action_layout: humano_sonic64_dex3_14_v1
+  ltx:
+    attention_backend: flash_attention_2
+data:
+  sources:
+    - id: humano
+      manifest: ${runtime.paths.humano_dir}/data-humano.yaml
+      split:
+        mode: train_only
+        eval_enabled: false
+  sampling:
+    strategy: hierarchical_iid
+  indexed_multi_source:
+    mixed_source_batch: false
+    catalog:
+      cache_dir: ${runtime.paths.humano_dir}/cache/catalog
+    lerobot_index:
+      cache_dir: ${runtime.paths.humano_dir}/cache/index
+  video:
+    height: 288
+    width: 480
+    transform: none
+    shuffle_multiview_order: false
+  action:
+    layout: humano_sonic64_dex3_14_v1
+  state:
+    max_dim: 46
+  norm:
+    action_path: ${runtime.paths.humano_dir}/norms/action78.json
+    state_path: ${runtime.paths.humano_dir}/norms/state46.json
+  optional_paths:
+    camera_info_path: experiments/humano/camera_info.yaml
+serving:
+  profile: configs/inference/humano/unified_training_checkpoint.yaml
+dataloader:
+  repo_homogeneous_batch_sampler:
+    enabled: false
+training:
+  train_epochs: null
+  max_steps: null
+  eval_strategy: steps
+  eval_steps: 2000
+  eval_from_train_subset: true
+  eval_one_sample_per_source: true
+  eval_subset_size: 1024
+  eval_num_videos: 4
+  eval_video_sample_strategy: fixed_indices
+  # Fixed train-subset windows for basic and movement box pick, apple pick and chair push.
+  eval_video_fixed_indices: [149, 769, 154, 112]
+  save_steps: 2000
+  save_total_limit: 1
+  rtc:
+    enabled: false
+optimizer:
+  learning_rate: 3.0e-5
+  parameter_groups:
+    generator_learning_rate: 3.0e-5
+    bridge_learning_rate: 3.0e-5
+  warmup_steps: 1796
+  warmup_ratio: 0.0
+  lr_scheduler_type: cosine
+  lr_scheduler_kwargs:
+    decay_floor_lr: 2.5e-6
+deepspeed:
+  config: configs/deepspeed/ds_zero2.json

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "split": {
+    "nic": "eth1",
+    "image_topic": "/camera/head_rgb/image_raw/compressed",
+    "hand_transport": "logoscpp",
+    "camera_python": ".venv/bin/python",
+    "python": ".venv/bin/python",
+    "left_wrist_topic": "/camera/left_wrist_rgb/image_raw/compressed",
+    "right_wrist_topic": "/camera/right_wrist_rgb/image_raw/compressed"
+  },
+  "logos_revision": "754692f6232b16554af2e6567c9b1a097ee0e424",
+  "groups": {
+    "demo": {
+      "version": 1,
+      "kind": "g1_additional_wbc",
+      "prompt": "{\"global_task\": \"Spread the bedding out over the bed. → Pick up the pillow. → Place the pillow on the bed.\"}",
+      "max_response_age_s": 1,
+      "wbc": {
+        "repo": "@root/third_party/logosdeploy",
+        "assets": "@root/work_dirs/logos_releases/v1_3/checkpoints/wbc-releases/20261108/sparse_d_10k",
+        "python": "@root/work_dirs/logos_runtime/bin/python",
+        "mjcf": "ckpts/third_party/logosdeploy/g1_robot/g1-mode_13_15.xml",
+        "provider": "cpu",
+        "contract": "@root/configs/inference/humanoid/wbc_contracts/logos_v1_3.json",
+        "name": "logos_v1_3",
+        "bridge_repo": "@root/third_party/logosdeploy",
+        "motor_owner_lock": "@root/work_dirs/g1_runtime/motor-owner.lock"
+      },
+      "online": {
+        "chunk_mode": "rtc",
+        "replan_steps": 12,
+        "blend_s": 0,
+        "settle_s": 0.8,
+        "hold_root_height_m": 0.78,
+        "inference_timeout_s": 5,
+        "camera_max_age_s": 0.2,
+        "state_max_age_s": 0.1,
+        "max_tick_lateness_s": 0.06,
+        "rtc_prefix_steps": 19,
+        "rtc_wait": false
+      },
+      "live": {
+        "state_port": 5590,
+        "command_port": 5591,
+        "bridge_watchdog_s": 0.1,
+        "init_blend_s": 3,
+        "init_max_joint_delta_rad": 0.35,
+        "max_base_tilt_rad": 0.35,
+        "max_task_tilt_rad": 0.6981317007977318,
+        "max_tracking_tilt_error_rad": 0.35,
+        "stop_settle_s": 1.2,
+        "tilt_recovery_enabled": false
+      },
+      "velocity": {
+        "assets": "ckpts/third_party/logosdeploy/velocity",
+        "forward_m_s": 0.3,
+        "backward_m_s": 0.2,
+        "turn_rad_s": 0.5,
+        "key_timeout_s": 0.6
+      },
+      "image_transport": "board_half_pad",
+      "image_wire_encoding": "fp32_zstd_shuffle",
+      "task_sequence": {
+        "tasks": [
+          {
+            "id": "spread_bedding_then_pillow",
+            "label": "铺床后把枕头放到床上",
+            "prompt": "{\"global_task\": \"Spread the bedding out over the bed. → Pick up the pillow. → Place the pillow on the bed.\"}",
+            "source_number": 9
+          },
+          {
+            "id": "blue_towel_washer_then_white_towel_basket",
+            "label": "衣物入机再把衣物放进筐",
+            "prompt": "{\"global_task\": \"Open the washing machine door. → Pick up the laundry. → Place the laundry inside the washing machine. → Close the washing machine door. → Pick up the laundry. → Place the laundry in the basket.\"}",
+            "source_number": 22
+          },
+          {
+            "id": "fridge_drink_to_counter",
+            "label": "开冰箱取饮品并放到台面",
+            "prompt": "{\"global_task\": \"Open the fridge door. → Take a drink out of the fridge. → Close the fridge door. → Place the drink on the adjacent counter.\"}",
+            "source_number": 4
+          }
+        ],
+        "switch_mode": "continuous"
+      },
+      "source_camera_jpeg": true
+    }
+  },
+  "routes": {
+    "humaniom": {
+      "route": {
+        "id": "demo18820_humaniom",
+        "task": "cycle_9_22_4",
+        "task_contract": false,
+        "backend": "unified_humaniom_g1",
+        "wbc": "logos_v1_3",
+        "head_layout": "stereo-left",
+        "native_init_blend": true,
+        "ports": {
+          "split": 14650
+        },
+        "operator_label": "三任务连续切换"
+      },
+      "group": "demo",
+      "model": {
+        "python": ".venv/bin/python",
+        "repo": ".",
+        "source_paths": [],
+        "denoise_steps": 2,
+        "rtc_trained": true,
+        "wbc": "logos_v1_3",
+        "reference_layout": "unitree_g1_mimiclite36_revo2_12",
+        "allow_shared_gpu": true,
+        "acceleration": "compiled_sampler_vae_flex",
+        "cpu_threads": 16,
+        "source_views": [
+          "observation.images.head_left",
+          "observation.images.left_wrist_rgb",
+          "observation.images.right_wrist_rgb"
+        ],
+        "state_layout": "unitree_g1_household_state44_v1",
+        "current_frame_vae": false,
+        "household_humaniom": true
+      }
+    }
+  }
+}

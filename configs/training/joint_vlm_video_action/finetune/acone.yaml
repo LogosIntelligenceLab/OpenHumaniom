@@ -1,0 +1,25 @@
+includes:
+  - configs/presets/training/joint_vlm_video_action/real_robot.yaml
+
+experiment:
+  output_dir: work_dirs/acone
+
+data:
+  robot: ACone
+  manifest: experiments/real_robot/data-acone.yaml
+
+model:
+  vla:
+    motion_action_layout: acone_tcp14
+  action_head:
+    max_dim: 14
+    expert_channels: [14, 0]
+  state_input:
+    max_dim: 14
+
+training:
+  max_steps: 4925
+  rtc_prefix_steps: [6, 12]
+
+optimizer:
+  warmup_steps: 25

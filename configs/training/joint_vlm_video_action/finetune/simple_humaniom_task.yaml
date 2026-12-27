@@ -1,0 +1,23 @@
+version: 1
+kind: training
+includes:
+  - configs/training/joint_vlm_video_action/finetune/simple_humaniom_single.yaml
+
+experiment:
+  dataset_name: xmove-pick
+  recipe_name: simple_humaniom_task
+  exp_name: simple_${experiment.dataset_name}
+  output_dir: runs/simple/single/${experiment.dataset_name}
+
+data:
+  plan: datasets/simple/prepared/${experiment.dataset_name}/plan.yaml
+  norm:
+    action_path: datasets/simple/prepared/${experiment.dataset_name}/norm/action.json
+    state_path: datasets/simple/prepared/${experiment.dataset_name}/norm/state.json
+  optional_paths:
+    camera_info_path: datasets/simple/prepared/${experiment.dataset_name}/camera.yaml
+  indexed_multi_source:
+    catalog:
+      cache_dir: runs/simple/cache/${experiment.dataset_name}/catalog
+    lerobot_index:
+      cache_dir: runs/simple/cache/${experiment.dataset_name}/index

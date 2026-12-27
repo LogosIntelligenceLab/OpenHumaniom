@@ -1,0 +1,31 @@
+version: 1
+# The published reset sets provide episodes 0–9 for each task and level.
+episodes_per_task_level: 10
+action_exec_horizon: 30
+levels: [0, 1, 2]
+# Published MP states contain body commands, not waist joint targets.
+amo_body_command:
+  version: 1
+  body_rpy: [0.0, -0.15, 0.0]
+  initial_rpy_by_task:
+    BendPickMP: [0.0, -0.15, 0.0]
+    PickAndBendPlaceMP: [0.0, 0.0, 0.0]
+    TabletopGraspMP: [0.0, -0.15, 0.0]
+    TabletopHandoverMP: [0.0, -0.15, 0.0]
+tasks:
+  BendHandoverTeleop: sonic
+  BendPickAndPlaceTeleop: sonic
+  BendPickMP: amo
+  BendPickTeleop: sonic
+  CloseDoorTeleop: sonic
+  HandoverTeleop: sonic
+  LocomotionPickBetweenTablesTeleop: sonic
+  OpenFaucetTeleop: sonic
+  OpenOvenTeleop: sonic
+  OpenTrashCanTeleop: sonic
+  PickAndBendPlaceMP: amo
+  PickAndPlaceAndHugContainerTeleop: sonic
+  PushOfficeChairTeleop: sonic
+  TabletopGraspMP: amo
+  TabletopHandoverMP: amo
+  XMovePickTeleop: sonic
