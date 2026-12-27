@@ -171,7 +171,11 @@ If you use OpenHumaniom in your research, please cite our technical blog or the 
 @misc{zhang2026openhumaniom,
   title        = {{OpenHumaniom}: A Foundation Model for Humanoids and Beyond},
   author       = {Zhang, Jiahui and Huang, Ze and Zhang, Bozhou and
-                  Zeng, Zixuan and Gu, Chun and Song, Nan and Zhang, Li},
+                  Zeng, Zixuan and Gu, Chun and Song, Nan and
+                  Luo, Kaicheng and Zhou, Yuquan and Zhang, Juntong and
+                  Li, Jingyu and Wei, Xiaofei and Huang, Siwei and
+                  Chen, Yiming and Zou, Yangang and Wang, Zixiao and
+                  Wu, Ruihan and Gao, Zeyu and Xiao, Wei and Zhang, Li},
   year         = {2026},
   howpublished = {Technical blog},
   url          = {https://logosintelligence.ai/research/openhumaniom/}
